@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Paint - Шашки.bmp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="window">
+
+    <div class="title-bar">
+      <div class="title-left">
+        <div class="title-icon">🎨</div>
+        <span class="title-text">Шашки.bmp - Paint</span>
+      </div>
+      <div class="title-buttons">
+        <button class="win-btn">_</button>
+        <button class="win-btn">□</button>
+        <button class="win-btn">✕</button>
+      </div>
+    </div>
+
+    <div class="menu-bar">
+      <span>Файл</span>
+      <span>Правка</span>
+      <span>Вид</span>
+      <span>Рисунок</span>
+      <span>Параметры</span>
+      <span>?</span>
+    </div>
+
+    <div class="work-area">
+
+      <div class="toolbox">
+        <div class="tool-grid">
+          <div class="tool">✂</div>
+          <div class="tool">🅰</div>
+          <div class="tool">🧽</div>
+          <div class="tool">🖌</div>
+          <div class="tool selected">✏</div>
+          <div class="tool">▬</div>
+          <div class="tool">▭</div>
+          <div class="tool">◯</div>
+          <div class="tool">⬛</div>
+          <div class="tool">🪣</div>
+          <div class="tool">💧</div>
+          <div class="tool">🔍</div>
+          <div class="tool">🖊</div>
+          <div class="tool">⌨</div>
+          <div class="tool">🔷</div>
+          <div class="tool">🟪</div>
+        </div>
+
+        <div class="line-sizes">
+          <div class="size-line thin"></div>
+          <div class="size-line mid"></div>
+          <div class="size-line thick"></div>
+        </div>
+      </div>
+
+      <div class="canvas">
+
+        <div class="board-wrap">
+
+          <div class="letters-top">
+            <div class="corner"></div>
+            <div class="letter">a</div>
+            <div class="letter">b</div>
+            <div class="letter">c</div>
+            <div class="letter">d</div>
+            <div class="letter">e</div>
+            <div class="letter">f</div>
+            <div class="letter">g</div>
+            <div class="letter">h</div>
+            <div class="corner"></div>
+            <div class="corner"></div>
+          </div>
+
+          <div class="board-middle">
+
+            <!-- Левые цифры -->
+            <div class="numbers-side">
+              <div class="number">8</div>
+              <div class="number">7</div>
+              <div class="number">6</div>
+              <div class="number">5</div>
+              <div class="number">4</div>
+              <div class="number">3</div>
+              <div class="number">2</div>
+              <div class="number">1</div>
+            </div>
+
+            <!-- Доска -->
+            <div class="board">
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+              <div class="cell light"></div><div class="cell dark"></div>
+
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+              <div class="cell dark"></div><div class="cell light"></div>
+            </div>
+
+            <!-- Правые цифры + казино (на месте цифры 4) -->
+            <div class="numbers-side">
+              <div class="number">8</div>
+              <div class="number">7</div>
+              <div class="number">6</div>
+              <div class="number">5</div>
+              <div class="number casino-slot">
+                <div class="casino-cell" title="Казино">🎰</div>
+              </div>
+              <div class="number">3</div>
+              <div class="number">2</div>
+              <div class="number">1</div>
+            </div>
+
+          </div>
+
+          <div class="letters-top">
+            <div class="corner"></div>
+            <div class="letter">a</div>
+            <div class="letter">b</div>
+            <div class="letter">c</div>
+            <div class="letter">d</div>
+            <div class="letter">e</div>
+            <div class="letter">f</div>
+            <div class="letter">g</div>
+            <div class="letter">h</div>
+            <div class="corner"></div>
+            <div class="corner"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="palette">
+      <div class="current-colors">
+        <div class="color-box fg"></div>
+        <div class="color-box bg"></div>
+      </div>
+      <div class="palette-colors">
+        <div class="swatch" style="background:#000000"></div>
+        <div class="swatch" style="background:#808080"></div>
+        <div class="swatch" style="background:#800000"></div>
+        <div class="swatch" style="background:#808000"></div>
+        <div class="swatch" style="background:#008000"></div>
+        <div class="swatch" style="background:#008080"></div>
+        <div class="swatch" style="background:#000080"></div>
+        <div class="swatch" style="background:#800080"></div>
+        <div class="swatch" style="background:#ffffff"></div>
+        <div class="swatch" style="background:#c0c0c0"></div>
+        <div class="swatch" style="background:#ff0000"></div>
+        <div class="swatch" style="background:#ffff00"></div>
+        <div class="swatch" style="background:#00ff00"></div>
+        <div class="swatch" style="background:#00ffff"></div>
+        <div class="swatch" style="background:#0000ff"></div>
+        <div class="swatch" style="background:#ff00ff"></div>
+        <div class="swatch" style="background:#f4e0b9"></div>
+        <div class="swatch" style="background:#8b5a2b"></div>
+        <div class="swatch" style="background:#d2b48c"></div>
+        <div class="swatch" style="background:#5c3317"></div>
+        <div class="swatch" style="background:#fff8dc"></div>
+        <div class="swatch" style="background:#a0522d"></div>
+        <div class="swatch" style="background:#deb887"></div>
+        <div class="swatch" style="background:#654321"></div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-cell">Для справки нажмите F1</div>
+      <div class="status-cell small"></div>
+      <div class="status-cell small"></div>
+      <div class="status-cell coords-box">x: 0, y: 0</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
