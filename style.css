@@ -175,6 +175,7 @@ html, body {
 
 /* ========== ДОСКА ========== */
 .board {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(8, 56px);
   grid-template-rows: repeat(8, 56px);
@@ -199,6 +200,44 @@ html, body {
 
 .cell.light { background: #f5e6c8; }
 .cell.dark  { background: #8b5a2b; }
+
+.cell.cell--target  { box-shadow: inset 0 0 0 3px #2e9e44; }
+.cell.cell--blocked { box-shadow: inset 0 0 0 3px #d33a3a; }
+.cell.cell--held {
+  box-shadow: inset 0 0 0 3px #e8a800;
+}
+
+.cell.cell--capture {
+  box-shadow: inset 0 0 0 3px #8e44ad;
+}
+
+/* ========== ШАШКИ ========== */
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 1;
+}
+
+.piece img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.piece--dragging {
+  cursor: grabbing;
+  z-index: 10;
+}
 
 /* ========== СЛОТ КАЗИНО (на месте цифры "4") ========== */
 .casino-slot {
