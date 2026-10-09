@@ -17,6 +17,7 @@ html, body {
 
 /* ========== ОКНО ========== */
 .window {
+  position: relative;
   background: #c0c0c0;
   border: 2px outset #ffffff;
   box-shadow: 2px 2px 0 #000;
@@ -63,6 +64,85 @@ html, body {
 }
 .menu-bar span { cursor: default; padding: 1px 4px; }
 .menu-bar span:hover { background: #000080; color: #ffffff; }
+
+.menu-item {
+  font: inherit;
+  color: #000;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 1px 4px;
+  cursor: pointer;
+}
+.menu-item:hover,
+.menu-item:focus {
+  background: #000080;
+  color: #ffffff;
+  outline: none;
+}
+.menu-item:active {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* ========== ВСПЛЫВАЮЩИЕ ОКНА ========== */
+.popup {
+  position: absolute;
+  min-width: 240px;
+  max-width: 340px;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 2px 2px 0 #000;
+  padding: 2px;
+  z-index: 100;
+}
+
+.popup--moving { user-select: none; }
+
+.popup-title {
+  background: linear-gradient(to right, #000080, #1084d0);
+  color: #ffffff;
+  height: 18px;
+  padding: 1px 2px 1px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  cursor: move;
+  touch-action: none;
+}
+
+.popup-title-text { font-size: 12px; letter-spacing: 0.2px; }
+
+.popup-close {
+  width: 16px;
+  height: 14px;
+  padding: 0;
+  font: inherit;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.popup-close:active { border-style: inset; }
+
+.popup-body {
+  background: #ffffff;
+  border: 2px inset #ffffff;
+  margin-top: 2px;
+  padding: 8px 10px;
+  color: #000;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.popup-lead { margin: 0 0 6px; }
+.popup-fact { margin: 0; }
 
 /* ========== РАБОЧАЯ ОБЛАСТЬ ========== */
 .work-area {
