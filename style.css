@@ -66,6 +66,7 @@ html, body {
 .menu-bar span:hover { background: #000080; color: #ffffff; }
 
 .menu-item {
+  position: relative;
   font: inherit;
   color: #000;
   background: transparent;
@@ -83,6 +84,20 @@ html, body {
   background: #000080;
   color: #ffffff;
 }
+
+/* индикатор «счёт изменился» на пункте «Счет» */
+.menu-dot {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e00000;
+  box-shadow: 0 0 0 1px #ffffff;
+  display: none;
+}
+.menu-dot--on { display: block; }
 
 /* ========== ВСПЛЫВАЮЩИЕ ОКНА ========== */
 .popup {
@@ -141,8 +156,85 @@ html, body {
   line-height: 1.45;
 }
 
-.popup-lead { margin: 0 0 6px; }
-.popup-fact { margin: 0; }
+/* окно «Справка» */
+.help-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.help-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+}
+
+.help-text { flex: 1 1 auto; }
+
+.help-lead {
+  margin: 0 0 6px;
+  font-weight: bold;
+}
+
+.help-fact { margin: 0; }
+
+.help-actions {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.help-ok {
+  min-width: 75px;
+  padding: 3px 12px;
+  font: inherit;
+  font-size: 12px;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  cursor: pointer;
+}
+.help-ok:active { border-style: inset; }
+
+/* счётчик съеденных/оставшихся шашек */
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 2px;
+}
+.score-row + .score-row { border-top: 1px solid #a0a0a0; }
+
+.score-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.score-team {
+  flex: 1 1 auto;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.score-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+}
+
+.score-label {
+  font-size: 10px;
+  color: #404040;
+}
+
+.score-num {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.05;
+}
+.score-left .score-num { color: #000080; }
+.score-eaten .score-num { color: #a00000; }
 
 /* ========== РАБОЧАЯ ОБЛАСТЬ ========== */
 .work-area {
@@ -200,6 +292,60 @@ html, body {
   align-items: center;
   gap: 3px;
 }
+
+/* ========== ОНЛАЙН: БАННЕР И ПРИГЛАШЕНИЕ ========== */
+.online-panel {
+  width: 548px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.online-turn {
+  background: #000080;
+  color: #ffffff;
+  border: 2px outset #ffffff;
+  padding: 4px 8px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.online-turn--my { background: #0b6b2f; }
+.online-turn--wait { background: #6b5200; }
+.online-turn--offline { background: #8b0000; }
+
+.online-invite {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #c0c0c0;
+  border: 2px inset #ffffff;
+  padding: 3px 4px;
+}
+.online-invite[hidden] { display: none; }
+
+.online-invite input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 4px;
+  background: #ffffff;
+  border: 2px inset #ffffff;
+}
+
+.online-invite button {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 8px;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  cursor: pointer;
+}
+.online-invite button:active { border-style: inset; }
 
 /* Верхний и нижний ряд букв */
 .letters-top {

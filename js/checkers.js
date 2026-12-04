@@ -74,6 +74,7 @@
 
   function startPieces() {
     Object.keys(START).forEach(function (side) {
+      board.dataset[side + 'Eaten'] = 0;
       START[side].forEach(function (notation) {
         createPiece(notation, side);
       });
@@ -107,7 +108,7 @@
       var target = pieceAt(victim.row, victim.col);
 
       if (landing.row < 0 || landing.row > 7 || landing.col < 0 || landing.col > 7) return null;
-      if (!target || target.dataset.side === piece.dataset.side) return null;
+      if (!target) return null;
       if (pieceAt(landing.row, landing.col)) return null;
 
       return { row: landing.row, col: landing.col, victim: victim };
@@ -182,6 +183,7 @@
     var capture = cancel ? null : findCapture(drag.captures, target);
 
     if (capture) {
+      board.dataset[piece.dataset.side + 'Eaten'] = Number(board.dataset[piece.dataset.side + 'Eaten'] || 0) + 1;
       pieceAt(capture.victim.row, capture.victim.col).remove();
       row = target.row;
       col = target.col;
@@ -197,6 +199,14 @@
   }
 
   board.addEventListener('pointerdown', function (event) {
+    if (window.RAGEBAIT_ONLINE &&
+        window.RagebaitOnline &&
+        !window.RagebaitOnline.canDrag(event.target.closest('.piece'))) {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      return;
+    }
+
     if (drag || (event.pointerType === 'mouse' && event.button !== 0)) return;
 
     var piece = event.target.closest('.piece');
@@ -252,5 +262,22 @@
     if (!drag) clearMarks();
   });
 
-  startPieces();
+  /* В онлайн-режиме доску строит js/online.js по кадрам сервера. */
+  window.RagebaitBoard = {
+    board: board,
+    cells: cells,
+    FILES: FILES,
+    parse: parse,
+    cellAt: cellAt,
+    pieceAt: pieceAt,
+    moveTo: moveTo,
+    createPiece: createPiece,
+    clearMarks: clearMarks,
+    showMarks: showMarks,
+    startPieces: startPieces
+  };
+
+  if (!window.RAGEBAIT_ONLINE) {
+    startPieces();
+  }
 })();
