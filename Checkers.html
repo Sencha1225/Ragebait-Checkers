@@ -25,9 +25,8 @@
       <span>Файл</span>
       <span>Правка</span>
       <span>Вид</span>
-      <span>Рисунок</span>
+      <button class="menu-item" type="button" data-action="score">Счет</button>
       <span>Параметры</span>
-      <span>?</span>
     </div>
 
     <div class="work-area">
@@ -62,6 +61,15 @@
       <div class="canvas">
 
         <div class="board-wrap">
+
+          <div class="online-panel" id="online-panel">
+            <div class="online-turn" id="online-turn">Подключение…</div>
+            <div class="online-invite" id="online-invite" hidden>
+              <span>Приглашение:</span>
+              <input type="text" id="online-invite-url" readonly>
+              <button type="button" id="online-invite-copy">Копировать</button>
+            </div>
+          </div>
 
           <div class="letters-top">
             <div class="corner"></div>
@@ -212,8 +220,10 @@
 
   </div>
 
+  <script>window.RAGEBAIT_ONLINE = true;</script>
   <script src="js/checkers.js"></script>
   <script src="js/toolbar-actions.js"></script>
+  <script src="js/online.js"></script>
 
 </body>
 </html>
